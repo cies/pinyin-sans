@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinyin Sans specimen</title>
+<link rel="stylesheet" href="../fonts/pinyin-sans.css">
+<style>
+/* IBM Plex Sans is loaded only for the side-by-side comparisons. */
+@font-face { font-family: "Plex Compare"; font-weight: 400; src: url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans@2.0.0/fonts/complete/woff2/IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Plex Compare"; font-weight: 600; src: url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans@2.0.0/fonts/complete/woff2/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+
+:root {
+  --ink: #16181d;
+  --ground: #f1f3f5;
+  --cinnabar: #d9381e;
+  --quiet: #5f6672;
+  --line: #cdd2d9;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; color: var(--ink); font-family: "Pinyin Sans", sans-serif; }
+.card { position: relative; width: 1200px; margin: 0 auto 32px; background: var(--ground); overflow: hidden; }
+.capture body { position: relative; }
+.capture .card { position: absolute; margin: 0; }
+.plex { font-family: "Plex Compare"; }
+.zh { font-family: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+h2 { font-weight: 600; font-size: 34px; line-height: 1.2; }
+.note { font-size: 22px; line-height: 1.45; color: var(--quiet); }
+
+/* Tone marks in a second colour: the full text sits below in the mark colour,
+   and the same text without tone marks sits exactly on top in ink. */
+.m { position: relative; display: inline-block; white-space: nowrap; color: var(--mark, var(--cinnabar)); }
+.m > span { position: absolute; left: 0; top: 0; color: var(--letter, var(--ink)); -webkit-text-stroke: .5px var(--letter, var(--ink));
+  /* copies of the ink layer, so that no red shines through its soft edges */
+  text-shadow: 0 0 0 var(--letter, var(--ink)), 0 0 0 var(--letter, var(--ink)), 0 0 0 var(--letter, var(--ink)); }
+
+/* On ü with a tone mark the dots sit lower than on plain ü, and browsers may
+   round ê with a tone mark differently from plain ê. So there the top
+   layer is the full text, cut off just below the tone mark (--cut above
+   the baseline; .375em is the baseline's distance from the middle of the line). */
+.m > span.cut { clip-path: inset(calc(50% + .375em - var(--cut)) -1em -1em -1em); }
+
+#hero { height: 560px; background: var(--cinnabar); --mark: #fff; --letter: var(--ink); }
+#hero .big { position: absolute; left: 50px; right: 50px; top: 96px; display: flex; justify-content: space-between; font-weight: 600; font-size: 172px; line-height: 1.3; letter-spacing: -.02em; }
+#hero .name { position: absolute; left: 60px; bottom: 48px; font-size: 64px; font-weight: 600; line-height: 1; color: #fff; }
+#hero .sub { position: absolute; right: 60px; bottom: 48px; font-size: 27px; font-weight: 500; line-height: 1.35; color: #fff; text-align: right; }
+
+#compare { height: 800px; padding: 0 60px; }
+#compare .row { display: grid; grid-template-columns: 200px repeat(4, 1fr); align-items: center; height: 400px; }
+#compare .row + .row { border-top: 2px solid var(--line); }
+#compare .v { text-align: center; font-weight: 600; font-size: 330px; line-height: 1; }
+#compare .label { font-size: 28px; font-weight: 600; line-height: 1.25; }
+#compare .old { --mark: #7d8592; }
+
+#tones { height: 600px; padding: 52px 60px; }
+#tones .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+#tones .syl { font-size: 150px; font-weight: 600; line-height: 1.25; }
+#tones svg { display: block; width: 100%; height: 170px; margin: 10px 0 18px; }
+#tones .cap { font-size: 24px; font-weight: 600; }
+#tones .note { font-size: 21px; }
+
+#poem { height: 800px; padding: 58px 60px; display: grid; grid-template-columns: 1fr 250px; }
+#poem .line { display: grid; grid-template-columns: repeat(6, 138px); margin-bottom: 26px; }
+#poem .line div { text-align: center; }
+#poem .py { font-size: 38px; font-weight: 500; line-height: 1.35; }
+#poem .hz { font-size: 82px; line-height: 1.2; }
+#poem aside { align-self: end; padding-bottom: 32px; }
+#poem aside .py { font-size: 36px; font-weight: 600; line-height: 1.3; }
+
+#text { height: 846px; padding: 58px 60px; display: grid; grid-template-columns: 250px 1fr; gap: 40px; }
+#text h2 { margin-bottom: 12px; }
+#text .body p { font-size: 27px; line-height: 1.5; }
+#text .body p + p { margin-top: 20px; }
+
+#weights { height: 860px; padding: 48px 60px; }
+#weights .w { display: grid; grid-template-columns: 170px 1fr 1fr; align-items: baseline; height: 95.5px; }
+#weights .w span { font-size: 60px; line-height: 95px; white-space: nowrap; }
+#weights .w small { font-size: 21px; font-weight: 400; color: var(--quiet); }
+
+#glyphs { height: 796px; padding: 50px 60px; }
+#glyphs .g { display: grid; grid-template-columns: repeat(12, 1fr); }
+#glyphs .g div { font-size: 64px; line-height: 116px; height: 116px; font-weight: 500; text-align: center; }
+
+#french { height: 640px; padding: 0 60px; --mark: var(--ink); }
+#french .row { height: 320px; padding-top: 44px; }
+#french .row + .row { border-top: 2px solid var(--line); }
+#french .t { font-size: 100px; line-height: 1.35; margin-top: 16px; white-space: nowrap; letter-spacing: -.01em; }
+#french .label { font-size: 28px; font-weight: 600; }
+#french .label span { font-weight: 400; color: var(--quiet); }
+#french em { font-style: normal; color: var(--cinnabar); }
+
+#alternates { height: 380px; padding: 48px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+#alternates .t { font-size: 106px; font-weight: 500; line-height: 1.35; }
+#alternates .alt { font-feature-settings: "ss01", "ss02"; }
+#alternates .label { font-size: 26px; font-weight: 600; margin-top: 22px; }
+#error { display: none; position: fixed; top: 0; left: 0; z-index: 1; padding: 40px; background: #000; color: #fff; font: 30px monospace; }
+</style>
+</head>
+<body>
+<p id="error">Some fonts did not load, so this specimen is not reliable.</p>
+
+<section class="card" id="hero">
+  <div class="big"><b class="m">mā</b><b class="m">má</b><b class="m">mǎ</b><b class="m">mà</b></div>
+  <div class="name">Pinyin Sans</div>
+  <div class="sub">Tone marks that look good<br>8 weights, with italics</div>
+</section>
+
+<section class="card" id="compare">
+  <div class="row old plex">
+    <div class="label">IBM Plex Sans</div>
+    <div class="v"><span class="m">ā</span></div><div class="v"><span class="m">á</span></div><div class="v"><span class="m">ǎ</span></div><div class="v"><span class="m">à</span></div>
+  </div>
+  <div class="row">
+    <div class="label">Pinyin Sans</div>
+    <div class="v"><span class="m">ā</span></div><div class="v"><span class="m">á</span></div><div class="v"><span class="m">ǎ</span></div><div class="v"><span class="m">à</span></div>
+  </div>
+</section>
+
+<section class="card" id="tones">
+  <div class="grid" id="tonegrid"></div>
+</section>
+
+<section class="card" id="poem">
+  <div id="lines"></div>
+  <aside>
+    <div class="py" lang="zh-Latn">Dào dé jīng</div>
+    <div class="note"><span class="zh" lang="zh-Hans">道德经</span>, chapter 1<br><span lang="zh-Latn">Lǎozǐ</span></div>
+  </aside>
+</section>
+
+<!-- The folk tale 塞翁失马, retold in modern Mandarin for this specimen. -->
+<section class="card" id="text">
+  <div>
+    <h2 lang="zh-Latn">Sài wēng<br>shī mǎ</h2>
+    <div class="note"><span class="zh" lang="zh-Hans">塞翁失马</span><br>The old man at the border loses his horse</div>
+  </div>
+  <div class="body" lang="zh-Latn">
+    <p>Hěn jiǔ yǐqián, běifāng de biānsài zhùzhe yī wèi lǎorén. Yǒu yī tiān, tā de mǎ hūrán bùjiàn le, dàjiā dōu shuō, mǎ pǎodào Chángchéng wàimiàn qù le. Línjūmen lái ānwèi tā, lǎorén què xiàozhe shuō: “Diūle yī pǐ mǎ, zěnme zhīdào bù shì hǎoshì ne?”</p>
+    <p>Guòle jǐ gè yuè, cǎoyuán lǜ le, nà pǐ mǎ zìjǐ huílái le, hái dài huílái yī pǐ gāodà de jùnmǎ. Línjūmen dōu lái zhùhè, lǎorén què yáoyao tóu shuō: “Duōle yī pǐ mǎ, zěnme zhīdào bù shì huàishì ne?”</p>
+    <p>Lǎorén de érzi xǐhuan qí mǎ. Yī tiān zǎoshang, tā cóng mǎbèi shang shuāi xiàlái, bǎ tuǐ shuāiduàn le. Línjūmen yòu lái ānwèi, lǎorén háishi nà jù huà: “Zhè zěnme zhīdào bù shì hǎoshì ne?”</p>
+    <p>Dì-èr nián, biānjìng shang dǎqǐ zhàng lái, niánqīngrén jīhū dōu qù dāngbīng le, hěn duō rén zài yě méiyǒu huílái. Lǎorén de érzi yīnwèi tuǐ bù hǎo, liú zài jiāli, fùzǐ liǎng gè rén píngpíng’ān’ān de guò rìzi.</p>
+    <p>Lǎozǐ shuō: “Huò xī fú zhī suǒ yǐ, fú xī huò zhī suǒ fú.” Shìqing shì hǎo shì huài, chángcháng yào guò hěn jiǔ cái zhīdào.</p>
+  </div>
+</section>
+
+<section class="card" id="weights"></section>
+
+<section class="card" id="glyphs"><div class="g" id="glyphgrid"></div></section>
+
+<section class="card" id="french">
+  <div class="row plex">
+    <div class="label">IBM Plex Sans <span>made for this</span></div>
+    <div class="t" lang="fr">Où est le café près d’ici ?</div>
+  </div>
+  <div class="row">
+    <div class="label">Pinyin Sans <span>not made for this</span></div>
+    <div class="t" lang="fr">O<em>ù</em> est le caf<em>é</em> pr<em>è</em>s d’ici ?</div>
+  </div>
+</section>
+
+<section class="card" id="alternates">
+  <div><div class="t"><span class="m">gāng gǎng</span></div><div class="label">Default</div></div>
+  <div class="alt"><div class="t"><span class="m">gāng gǎng</span></div><div class="label">With ss01 and ss02</div></div>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// Tone, syllable, character, gloss, and pitch on the usual five-level scale.
+const TONES = [
+  ['First tone', 'mā', '妈', 'mother', 'high and level', [[0, 5], [1, 5]]],
+  ['Second tone', 'má', '麻', 'hemp', 'rising', [[0, 3], [1, 5]]],
+  ['Third tone', 'mǎ', '马', 'horse', 'dipping', [[0, 2], [.45, 1], [1, 4]]],
+  ['Fourth tone', 'mà', '骂', 'to scold', 'falling', [[0, 5], [1, 1]]],
+];
+$('tonegrid').innerHTML = TONES.map(([name, syl, hz, gloss, how, pts]) => {
+  const y = (l) => 150 - (l - 1) * 32;
+  const rules = [1, 2, 3, 4, 5].map((l) => `<path d="M0 ${y(l)}H240" stroke="#cdd2d9" stroke-width="2"/>`).join('');
+  const line = pts.map(([x, l]) => `${12 + x * 216},${y(l)}`).join(' ');
+  return `<div><div class="syl"><span class="m">${syl}</span></div>
+    <svg viewBox="0 0 240 170">${rules}<polyline points="${line}" fill="none" stroke="#d9381e" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"/></svg>
+    <div class="cap">${name}</div><div class="note">${how}<br><span class="zh">${hz}</span> ${gloss}</div></div>`;
+}).join('');
+
+const POEM = [
+  ['道可道非常道', 'dào kě dào fēi cháng dào'],
+  ['名可名非常名', 'míng kě míng fēi cháng míng'],
+  ['无名天地之始', 'wú míng tiān dì zhī shǐ'],
+  ['有名万物之母', 'yǒu míng wàn wù zhī mǔ'],
+];
+$('lines').innerHTML = POEM.map(([hz, py]) => `<div class="line">${py.split(' ').map((s, i) =>
+  `<div><div class="py" lang="zh-Latn">${s}</div><div class="hz zh" lang="zh-Hans">${[...hz][i]}</div></div>`).join('')}</div>`).join('');
+
+const WEIGHTS = [['Thin', 100], ['ExtraLight', 200], ['Light', 300], ['Regular', 400], ['Text', 450], ['Medium', 500], ['SemiBold', 600], ['Bold', 700]];
+$('weights').innerHTML = WEIGHTS.map(([n, w]) =>
+  `<div class="w" style="font-weight:${w}"><small>${n} ${w}</small><span>Nǐ hǎo, shìjiè</span><span style="font-style:italic">Nǐ hǎo, shìjiè</span></div>`).join('');
+
+const GLYPHS = 'āáǎàēéěèīíǐì' + 'ōóǒòūúǔùǖǘǚǜ' + 'ĀÁǍÀĒÉĚÈĪÍǏÌ' + 'ŌÓǑÒŪÚǓÙǕǗǙǛ' + 'ńňǹḿü ŃŇǸḾÜ ';
+// ê with a tone: the circumflex is part of the letter, the tone mark goes on top.
+const E_CIRCUMFLEX = ['ê', 'ê̄', 'ế', 'ê̌', 'ề', ' ', 'Ê', 'Ê̄', 'Ế', 'Ê̌', 'Ề', ' '];
+$('glyphgrid').innerHTML = [...GLYPHS, ...E_CIRCUMFLEX].map((c) => `<div><span class="m">${c}</span></div>`).join('');
+
+for (const el of document.querySelectorAll('.m')) {
+  const full = el.textContent;
+  const bare = [...full.normalize('NFC')].map((c) => {
+    const d = c.normalize('NFD');
+    const s = d.replace(/[\u0300\u0301\u0304\u030c]/g, '');
+    return s === d ? c : s === 'i' ? 'ı' : s.normalize('NFC');
+  }).join('');
+  const top = document.createElement('span');
+  top.textContent = bare;
+  const lower = full === full.toLowerCase();
+  const cut = /^[ǖǘǚǜǕǗǙǛ]$/.test(full) ? (lower ? '.738em' : '.905em')
+    : /^e\u0302[\u0300\u0301\u0304\u030c]$/i.test(full.normalize('NFD')) ? (lower ? '0.715em' : '0.892em') : '';
+  if (cut) {
+    top.textContent = full;
+    top.className = 'cut';
+    top.style.setProperty('--cut', cut);
+  }
+  top.setAttribute('aria-hidden', 'true');
+  el.append(top);
+}
+
+// #capture packs the cards into two columns (four, then the rest), without gaps, so that
+// scripts/build-images.sh can crop them out of one screenshot.
+if (location.hash === '#capture') {
+  document.documentElement.classList.add('capture');
+  let top = 0;
+  document.querySelectorAll('.card').forEach((card, i) => {
+    if (i === 4) top = 0;
+    card.style.left = i < 4 ? '0' : '1200px';
+    card.style.top = `${top}px`;
+    top += card.offsetHeight;
+  });
+}
+const wanted = WEIGHTS.flatMap(([, w]) => [`${w} 20px "Pinyin Sans"`, `italic ${w} 20px "Pinyin Sans"`]);
+wanted.push('400 20px "Plex Compare"', '600 20px "Plex Compare"');
+Promise.all(wanted.map((f) => document.fonts.load(f, 'aǎ')))
+  .then((r) => { if (r.some((x) => !x.length)) throw 0; })
+  .catch(() => { $('error').style.display = 'block'; });
+</script>
+</body>
+</html>

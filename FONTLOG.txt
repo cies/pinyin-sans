@@ -1,0 +1,41 @@
+FONTLOG for Pinyin Sans
+=======================
+
+Pinyin Sans is IBM Plex Sans with the pinyin tone marks redrawn. See README.md
+for the reasons behind it and for when to use it.
+
+Changes
+-------
+
+Version 1.100 (2026-12-28)
+  - Tone marks have straight instead of round ends.
+  - Tone marks are longer in Thin, ExtraLight, Light and (slightly) Regular.
+    They grow upwards; their lowest point is where it was.
+  - Acute and grave slightly shorter than that at the top, in all weights.
+  - Macron slightly wider in all weights, and slightly higher above the dots of
+    u with dieresis.
+  - Acute moved a little to the right and grave a little to the left on
+    lowercase i, a, e and o.
+  - e and E with circumflex: the circumflex is blunter and closer to the letter,
+    and all four tone marks can be stacked on it (U+1EBF, U+1EC1, and U+00EA
+    followed by U+0304 or U+030C; the same for the capital).
+  - Added U+01F8, U+01F9, U+1E3E and U+1E3F (n with grave, m with acute).
+  - Single-storey a and g are the default. ss01 and ss02 now give the
+    double-storey forms. This changes the advance width of a and g.
+
+Version 1.000 (2026-12-27)
+  First version, modified from IBM Plex Sans (npm package @ibm/plex-sans 2.0.0).
+  - Macron, acute, caron and grave redrawn as strokes of even thickness with
+    round ends, in the letters that carry them and as combining and spacing
+    marks. Marks stacked on a circumflex or breve (such as U+1EBF) are not
+    redrawn.
+  - Dots of i and j lowered slightly in the lighter weights.
+  - Font family renamed to Pinyin Sans.
+  - Character set, advance widths and vertical metrics unchanged.
+
+Acknowledgements
+----------------
+
+IBM Plex Sans: Mike Abbink, Paul van der Laan, Pieter van Rosmalen; Bold Monday
+Copyright 2017 IBM Corp. with Reserved Font Name "Plex"
+https://github.com/IBM/plex

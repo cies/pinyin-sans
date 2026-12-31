@@ -1,0 +1,145 @@
+/* Pinyin Sans 1.100, SIL Open Font License 1.1 */
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Thin.woff2") format("woff2"),
+       url("ttf/PinyinSans-Thin.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 100;
+  font-display: swap;
+  src: url("woff2/PinyinSans-ThinItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-ThinItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("woff2/PinyinSans-ExtraLight.woff2") format("woff2"),
+       url("ttf/PinyinSans-ExtraLight.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url("woff2/PinyinSans-ExtraLightItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-ExtraLightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Light.woff2") format("woff2"),
+       url("ttf/PinyinSans-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("woff2/PinyinSans-LightItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-LightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Regular.woff2") format("woff2"),
+       url("ttf/PinyinSans-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Italic.woff2") format("woff2"),
+       url("ttf/PinyinSans-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 450;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Text.woff2") format("woff2"),
+       url("ttf/PinyinSans-Text.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 450;
+  font-display: swap;
+  src: url("woff2/PinyinSans-TextItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-TextItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Medium.woff2") format("woff2"),
+       url("ttf/PinyinSans-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("woff2/PinyinSans-MediumItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-MediumItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("woff2/PinyinSans-SemiBold.woff2") format("woff2"),
+       url("ttf/PinyinSans-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("woff2/PinyinSans-SemiBoldItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-SemiBoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("woff2/PinyinSans-Bold.woff2") format("woff2"),
+       url("ttf/PinyinSans-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Pinyin Sans";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("woff2/PinyinSans-BoldItalic.woff2") format("woff2"),
+       url("ttf/PinyinSans-BoldItalic.ttf") format("truetype");
+}
